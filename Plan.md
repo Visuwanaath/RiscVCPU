@@ -14,7 +14,7 @@ valid_out -- 1 bit
 
 Planned operations to support -- RISCV
 
-0 -- 4'b0000 ADD, A + B
+0 -- 4'b0000 ADD, A + B 
 1 -- 4'b0001 SLL, Logical left shift a by b[4:0]
 2 -- 4'b0010 SLT, if A < B output 1 else 0 (signed)
 3 -- 4'b0011 USLT, if A < B output 1 else 0 (unsigned)
