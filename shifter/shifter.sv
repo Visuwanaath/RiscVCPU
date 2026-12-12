@@ -10,12 +10,8 @@ module n_bit_shifter #(parameter WIDTH = 32)(
     case(shiftType)
         2'b00: out = a << b[4:0];
         2'b01: out = a >> b[4:0];
-        2'b10: out = a >>> b[4:0];
-        2'b11: 
-        begin
-            //placeholder created latches
-            out = a >> b[4:0] | a << (WIDTH - b[4:0]);
-        end
+        2'b10: out = $signed(a) >>> b[4:0];
+        2'b11: out = a >> b[4:0] | a << (WIDTH - b[4:0]);
         default: out = a;
 
     endcase
