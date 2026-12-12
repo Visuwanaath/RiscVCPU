@@ -3,21 +3,34 @@ module populationCounter (
     output logic [31:0] sum
     );
 
-    wire [4:0] layerOneSumsWithCarryOut [15:0];
-    wire [4:0] layerTwoSumsWithCarryOut [7:0];
-    wire [4:0] layerThreeSumsWithCarryOut [3:0];
-    wire [4:0] layerFourSumsWithCarryOut [1:0];
+    logic [1:0] layerOneSumsWithCarryOut [15:0];
+    logic [2:0] layerTwoSumsWithCarryOut [7:0];
+    logic [3:0] layerThreeSumsWithCarryOut [3:0];
+    logic [4:0] layerFourSumsWithCarryOut [1:0];
+    logic [5:0] layerFiveSum;
 
     genvar i;
     for(i = 0; i < 16; i= i + 1)
-    begin : first_layer
-        n_bit_adder addLayerOne (.x(a[i*2]),.y(a[i*2 + 1]),.sum(layerOneSumsWithCarryOut[i][3:0]),.cout(layerOneSumsWithCarryOut[i][4]),.overflow());
-    end
-    for(i = 0; i < 8; i= i + 1)
-    begin : first_layer
-        n_bit_adder addLayerOne (.x(layerOneSumsWithCarryOut[i*2][3:0]),.y(layerOneSumsWithCarryOut[i*2 + 1][3:0]),.sum(layerOneSumsWithCarryOut[i][3:0]),.cout(layerOneSumsWithCarryOut[i][4]),.overflow());
+    begin : firstLayer
+        assign layerOneSumsWithCarryOut[i] = a[2*i] + a[2*i+1];
     end
     
-    assign cout = carry[WIDTH];
-    assign overflow = cout ^ carry[WIDTH - 1];
+    for(i = 0; i < 8; i= i + 1)
+    begin : secondLayer
+       assign layerTwoSumsWithCarryOut[i] = layerOneSumsWithCarryOut[2*i] + layerOneSumsWithCarryOut[2*i+1];
+    end
+    
+    for(i = 0; i < 4; i= i + 1)
+    begin : thirdLayer
+       assign layerThreeSumsWithCarryOut[i] = layerTwoSumsWithCarryOut[2*i] + layerTwoSumsWithCarryOut[2*i+1];
+    end
+    
+    for(i = 0; i < 2; i= i + 1)
+    begin : fourthLayer
+       assign layerFourSumsWithCarryOut[i] = layerThreeSumsWithCarryOut[2*i] + layerThreeSumsWithCarryOut[2*i+1];
+    end
+
+    assign layerFiveSum = layerFourSumsWithCarryOut[0] + layerFourSumsWithCarryOut[1];
+    assign sum = {26'b0, layerFiveSum};
+    
 endmodule

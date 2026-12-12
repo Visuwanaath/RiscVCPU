@@ -25,7 +25,7 @@ Planned operations to support -- RISCV
 8 -- 4'b1000 SUB, A - B
 9 -- 4'b1001 CLZ, Count how many 0's appear from MSB to first 1 in A (return 32 if no 0's)
 10 -- 4'b1010 POPCNT, Count how many 1's appear in A
-11 -- 4'b1011 ADD, Clamps overlow to INT_MAX or INT_MIN 
+11 -- 4'b1011 SADD, Clamps overlow to INT_MAX or INT_MIN 
 12 -- 4'b1100 EQ, Output 1 if a == b
 13 -- 4'b1101 SRA, Arithmetic right shift a by b[4:0] (Sign but of a[31] is replicated)
 14 -- 4'b1110 ROR, Shift a by b[4:0] but don't throw away bits, like pacman ghost going off the edge
