@@ -1,5 +1,8 @@
+##**ALU**
+
+
 Planned Inputs:
-clk -- 1 bit, 
+|clk| |1 bit|, 
 reset -- 1 bit, 
 A --  32 bit, 
 B -- 32 bit,
