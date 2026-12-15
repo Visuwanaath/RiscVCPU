@@ -1,40 +1,34 @@
 module count_Left_Zeros(
     input logic [31:0] a,
-    output logic [4:0] out
+    output logic [5:0] out
     );
 
     //binary search essentially for a 1. 
     //top 16 bit, then top 8, etc
     logic anyOnesExist;
-    logic [4:0] mid;
-    logic [4:0] high;
-    logic [4:0] low;
+    logic [5:0] mid;
+    logic [5:0] high;
+    logic [5:0] low;
+
 
     assign anyOnesExist = |a[31:0];
-    if(~anyOnesExist) assign out = 4'd32;
-    else
-    begin
-        low = 4'd0;
-        high = 4'd32;
-        mid = (high - low);
-        mid = mid >> 1;
-        
-        for(int i = 0; i < 5; i++)
+
+    always_comb begin
+        low = 6'd0;
+        high = 6'd32;
+        mid = 6'd0;
+        if(~anyOnesExist) out = 6'd32;
+        else
         begin
-            if(|a[high:mid]) 
+            for(int i = 0; i < 5; i++)
             begin
-                low = mid;
+                mid = (low + high) >> 1;
+                if(|(a >> mid)) low = mid;
+                else high = mid;
             end
-            else
-            begin
-                high = mid;
-            end
-            mid = (high - low);
-            mid = mid >> 1;
+            out = 6'd31 - low;
         end
-    
     end
-    
 
     
 
