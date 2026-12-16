@@ -1,4 +1,4 @@
-module n_bit_adder #(parameter WIDTH = 4)(
+module n_bit_adder #(parameter WIDTH = 32)(
     input logic [WIDTH-1:0] x,
     input logic [WIDTH-1:0] y, 
     input logic sub,
