@@ -38,34 +38,29 @@ module ALU_Main (
         ROR    = 4'b1110,
         PASS_B = 4'b1111
     } opCodes;
-    
+    assign adderSub = (operation == SLT) || (operation == USLT) || (operation == SUB);
+    assign shiftType = (operation == SLL) ? 2'b00 : (operation == SRL) ? 2'b01 : (operation == SRA) ? 2'b10 : (operation == ROR) ? 2'b11 : 2'b00;
     always_comb begin : ALU_MAIN
         overflow = 1'b0;
         carry = 1'b0;
         result = 32'b0;
-        adderSub = 1'b0;
-        shiftType = 2'b10;
         case(operation)
             ADD: 
             begin
-                adderSub = 1'b0;
                 result = adderSumOut;
                 carry = adderCout;
                 overflow = adderOverflow;
             end
             SLL:
             begin
-                shiftType = 2'b00;
                 result = shifterOut;
             end
             SLT:
             begin
-                adderSub = 1'b1;
                 result =  {31'b0,(adderSumOut[31] ^ adderOverflow)};
             end
             USLT:
             begin
-                adderSub = 1'b1;
                 result = {31'b0,~adderCout};
             end
             XOR:
@@ -74,7 +69,6 @@ module ALU_Main (
             end
             SRL:
             begin
-                shiftType = 2'b01;
                 result = shifterOut;
             end
             OR:
@@ -87,7 +81,6 @@ module ALU_Main (
             end
             SUB:
             begin
-                adderSub = 1'b1;
                 result = adderSumOut;
                 carry = adderCout;
                 overflow = adderOverflow;
@@ -102,7 +95,6 @@ module ALU_Main (
             end
             SADD:
             begin
-                adderSub = 1'b0;
                 result = adderSumOut;
                 carry = adderCout;
                 overflow = adderOverflow;
@@ -118,12 +110,10 @@ module ALU_Main (
             end
             SRA:
             begin
-                shiftType = 2'b10;
                 result = shifterOut;
             end
             ROR:
             begin
-                shiftType = 2'b11;
                 result = shifterOut;
             end
             PASS_B:
