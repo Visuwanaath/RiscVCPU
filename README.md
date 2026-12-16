@@ -9,8 +9,8 @@ B -- 32 bit,
 Op -- 4 bit,
 enable -- 1 bit
 
-Plannet Outputs: 
-Result -- 64 bit
+Planned Outputs: 
+Result -- 32 bit
 carry -- 1 bit
 overflow -- 1 bit
 valid_out -- 1 bit
