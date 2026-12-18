@@ -13,6 +13,7 @@ Planned Outputs:
 Result -- 32 bit
 carry -- 1 bit
 overflow -- 1 bit
+zero -- 1 bit
 valid_out -- 1 bit
 
 Planned operations to support -- RISCV
